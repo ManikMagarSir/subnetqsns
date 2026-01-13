@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subnetting Practice Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-content">
+        <div class="container">
+            <h1>Subnetting Practice Quiz</h1>
+            <div id="question-area">
+                <p>Given the IP address: <span id="ip-address"></span></p>
+                <p>You need to create <span id="num-subnets"></span> subnets.</p>
+                
+                <div class="input-group">
+                    <label for="subnet-mask">1. New Subnet Mask (Dotted Decimal):</label>
+                    <input type="text" id="subnet-mask" placeholder="e.g., 255.255.255.192">
+                </div>
+
+                <div class="input-group">
+                    <label for="cidr">2. New Subnet Mask (CIDR):</label>
+                    <input type="text" id="cidr" placeholder="e.g., /26">
+                </div>
+
+                <div class="input-group">
+                    <label for="hosts-per-subnet">3. Usable Hosts per Subnet:</label>
+                    <input type="number" id="hosts-per-subnet" placeholder="e.g., 62">
+                </div>
+
+                <hr>
+                <h3>First Subnet Details:</h3>
+                <div class="input-group">
+                    <label for="net-address">Network Address:</label>
+                    <input type="text" id="net-address" placeholder="e.g., 192.168.1.0">
+                </div>
+                <div class="input-group">
+                    <label for="first-host">First Usable Host:</label>
+                    <input type="text" id="first-host" placeholder="e.g., 192.168.1.1">
+                </div>
+                <div class="input-group">
+                    <label for="last-host">Last Usable Host:</label>
+                    <input type="text" id="last-host" placeholder="e.g., 192.168.1.62">
+                </div>
+                <div class="input-group">
+                    <label for="broadcast-address">Broadcast Address:</label>
+                    <input type="text" id="broadcast-address" placeholder="e.g., 192.168.1.63">
+                </div>
+                
+                <button id="check-answer">Check My Answer</button>
+                <button id="next-question">Next Question</button>
+                <p id="feedback" class="feedback"></p>
+            </div>
+        </div>
+
+        <!-- Formulas Sidebar -->
+        <div class="formulas-sidebar">
+            <h2>Formulas & Tips</h2>
+            <div class="formula-section">
+                <h3>1. Number of Subnets</h3>
+                <p><strong>Formula:</strong> 2<sup>n</sup></p>
+                <p>Where 'n' is the number of **borrowed host bits**.</p>
+                <p><em>Tip: Start with default mask, then borrow bits until 2<sup>n</sup> ≥ required subnets.</em></p>
+            </div>
+            <div class="formula-section">
+                <h3>2. Number of Usable Hosts per Subnet</h3>
+                <p><strong>Formula:</strong> 2<sup>h</sup> - 2</p>
+                <p>Where 'h' is the number of **remaining host bits** (after borrowing).</p>
+                <p><em>Tip: Subtract 2 for Network Address and Broadcast Address.</em></p>
+            </div>
+            <div class="formula-section">
+                <h3>3. New Subnet Mask (Dotted Decimal)</h3>
+                <p><strong>Calculation:</strong> Convert the default subnet mask to binary. Add 'n' (borrowed) bits as '1's to the network portion. Convert back to decimal.</p>
+                <p><em>Example (Class C, borrow 2 bits): 255.255.255.0 becomes 255.255.255.<span class="binary">11</span><span class="binary-zero">000000</span> (192)</em></p>
+            </div>
+            <div class="formula-section">
+                <h3>4. CIDR Notation</h3>
+                <p><strong>Calculation:</strong> Default Network Bits + Borrowed Bits (n)</p>
+                <p><em>Example (Class C, /24, borrow 2 bits): 24 + 2 = /26</em></p>
+            </div>
+            <div class="formula-section">
+                <h3>5. Block Size / Magic Number</h3>
+                <p><strong>Formula:</strong> 256 - Last Octet of New Subnet Mask (where change occurred)</p>
+                <p><em>Tip: This value tells you how much each subnet's address increments.</em></p>
+            </div>
+            <div class="formula-section">
+                <h3>6. Subnet Addresses</h3>
+                <p><strong>Network Address:</strong> First address in the subnet (ends in .0 generally, or multiple of block size).</p>
+                <p><strong>First Usable Host:</strong> Network Address + 1 (in the last octet).</p>
+                <p><strong>Last Usable Host:</strong> Broadcast Address - 1 (in the last octet).</p>
+                <p><strong>Broadcast Address:</strong> The last address in the subnet (one less than the *next* network address, all host bits are '1's).</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
